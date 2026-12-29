@@ -3,6 +3,8 @@ package com.example.demo.entities;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "tb_user")
@@ -17,9 +19,10 @@ public class User {
     private String email;
     private String password;
     private String phone;
-
-    @Column(columnDefinition = "TIMESTAMP WITHOUT TIME ZONE")
     private LocalDate birthDate;
+
+    @OneToMany(mappedBy = "client")
+    private List<Order> orders = new ArrayList<>();
 
     public User(){}
     public User(Long id, String name, String email, String password, String phone, LocalDate birthDate) {
@@ -29,6 +32,10 @@ public class User {
         this.password = password;
         this.phone = phone;
         this.birthDate = birthDate;
+    }
+
+    public List<Order> getOrders() {
+        return orders;
     }
 
     public Long getId() {
