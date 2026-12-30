@@ -13,7 +13,7 @@ public class Payment {
     private Long id;
 
     @Column(columnDefinition = "TIMESTAMP WITHOUT TIME ZONE")
-    private Instant instant;
+    private Instant moment;
 
     @OneToOne
     @MapsId
@@ -21,9 +21,9 @@ public class Payment {
 
     public Payment(){}
 
-    public Payment(Long id, Instant instant, Order order) {
+    public Payment(Long id, Instant moment, Order order) {
         this.id = id;
-        this.instant = instant;
+        this.moment = moment;
         this.order = order;
     }
 
@@ -35,12 +35,12 @@ public class Payment {
         this.id = id;
     }
 
-    public Instant getInstant() {
-        return instant;
+    public Instant getMoment() {
+        return moment;
     }
 
-    public void setInstant(Instant instant) {
-        this.instant = instant;
+    public void setMoment(Instant moment) {
+        this.moment = moment;
     }
 
     public Order getOrder() {
